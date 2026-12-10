@@ -101,7 +101,7 @@ jobs:
           files: dist/TiempoMDZ.apk
           fail_on_unmatched_files: true
         
-        - name: Ver huella de la firma
+      - name: Ver huella de la firma
         run: |
           APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -1)
           find . -name "*.apk" -exec sh -c 'echo "$1"; "$0" verify --print-certs "$1"' "$APKSIGNER" {} \;
