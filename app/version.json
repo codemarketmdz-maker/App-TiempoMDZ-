@@ -1,0 +1,7 @@
+{
+  "versionCode": 62,
+  "versionName": "1.40.0",
+  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-62/TiempoMDZ.apk",
+  "notes": "Nuevo botón Isobaras: líneas blancas de presión cada 2 hPa, con A azul y B roja. El Radar DCC sale de la pantalla principal y queda en Capas; sus datos siguen alimentando los avisos.",
+  "minCode": 0
+}
