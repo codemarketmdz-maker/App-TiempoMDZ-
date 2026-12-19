@@ -1,7 +1,7 @@
 {
-  "versionCode": 62,
-  "versionName": "1.40.0",
-  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-62/TiempoMDZ.apk",
-  "notes": "Nuevo botón Isobaras: líneas blancas de presión cada 2 hPa, con A azul y B roja. El Radar DCC sale de la pantalla principal y queda en Capas; sus datos siguen alimentando los avisos.",
+  "versionCode": 63,
+  "versionName": "1.41.0",
+  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-63/TiempoMDZ.apk",
+  "notes": "\"Lluvia intensa\" ya no depende de un solo radar: se cruzan Contingencias, SMN, RainViewer, el aeropuerto y el modelo. Un eco suelto de un solo radar se muestra como \"eco de radar cerca, sin confirmar\" y no dispara avisos. \"Intensa\" solo con eco fuerte (45 dBZ o mas en 2",
   "minCode": 0
 }
