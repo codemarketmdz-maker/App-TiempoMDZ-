@@ -1,7 +1,7 @@
 {
   "versionCode": 65,
   "versionName": "1.43.0",
-  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-67/TiempoMDZ.apk",
+  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-68/TiempoMDZ.apk",
   "notes": "Arreglo del aviso de versión nueva: ahora consulta todas las fuentes y usa la versión más alta (antes, si el repositorio de la app era privado, quedaba leyendo un aviso viejo y decía que estabas al día). Nuevo: aviso con notificación cuando hay una versión nueva, aunque",
   "minCode": 0
 }
