@@ -1,7 +1,7 @@
 {
-  "versionCode": 63,
-  "versionName": "1.41.0",
-  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-63/TiempoMDZ.apk",
-  "notes": "\"Lluvia intensa\" ya no depende de un solo radar: se cruzan Contingencias, SMN, RainViewer, el aeropuerto y el modelo. Un eco suelto de un solo radar se muestra como \"eco de radar cerca, sin confirmar\" y no dispara avisos. \"Intensa\" solo con eco fuerte (45 dBZ o mas en 2",
+  "versionCode": 64,
+  "versionName": "1.42.0",
+  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-64/TiempoMDZ.apk",
+  "notes": "Nuevo logo e icono \"TIEMPO AppPro\" (encabezado, icono de la app y de la web). Nuevo boton UV en el dock del mapa (en lugar de Ranking): color suave y numeros chicos del indice UV en todo el pais, se ve junto con las isobaras. Con la capa UV activa, al cambiar de lugar a",
   "minCode": 0
 }
