@@ -1,7 +1,7 @@
 {
   "versionCode": 65,
   "versionName": "1.43.0",
-  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-68/TiempoMDZ.apk",
-  "notes": "Arreglo del aviso de versión nueva: ahora consulta todas las fuentes y usa la versión más alta (antes, si el repositorio de la app era privado, quedaba leyendo un aviso viejo y decía que estabas al día). Nuevo: aviso con notificación cuando hay una versión nueva, aunque",
+  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-69/TiempoMDZ.apk",
+  "notes": "Arreglo: los botones UV y Ranking ahora tienen su icono. El boton \"Radares\" muestra los radares del SMN de todo el pais que estan a la vista (12 radares), con animacion. Busqueda de localidades ordenada por cercania a tu ubicacion y accesos rapidos de ciudades de todo e",
   "minCode": 0
 }
