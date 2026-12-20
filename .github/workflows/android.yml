@@ -11,6 +11,11 @@ on:
 permissions:
   contents: write
 
+# Una compilación por vez (evita que dos ejecuciones pisen version.json)
+concurrency:
+  group: compilar-apk
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -134,14 +139,21 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/version.json
-          if git diff --cached --quiet; then
-            echo "version.json sin cambios"
-          else
-            git commit -m "Aviso de versión: $(python3 -c "import json;print(json.load(open('app/version.json'))['versionName'])")"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+          cp app/version.json "$RUNNER_TEMP/version.json"
+          VN=$(python3 -c "import json;print(json.load(open('$RUNNER_TEMP/version.json'))['versionName'])")
+          # version.json es un archivo generado: si main cambió mientras compilaba, se parte de lo último y se vuelve a poner el nuestro (sin conflictos).
+          for i in 1 2 3 4 5; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            mkdir -p app
+            cp "$RUNNER_TEMP/version.json" app/version.json
+            git add app/version.json
+            if git diff --cached --quiet; then echo "version.json sin cambios"; break; fi
+            git commit -m "Aviso de versión: $VN"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then break; fi
+            echo "push rechazado, reintento $i"; sleep 4
+          done
+          cp "$RUNNER_TEMP/version.json" app/version.json
 
       - name: Publicar APK y aviso en tiempomdz-rayos (repositorio público, llega a todas las apps instaladas)
         run: |
@@ -153,7 +165,8 @@ jobs:
           TAG="tiempomdz-${GITHUB_RUN_NUMBER}"
           export GH_TOKEN="$RAYOS_REPO_TOKEN"
           # El repo de la app es privado: el APK tiene que estar en un repo público para que se pueda descargar.
-          gh release create "$TAG" dist/TiempoMDZ.apk --repo "$RAYOS" --title "TiempoMDZ APK ${GITHUB_RUN_NUMBER}" --notes "TiempoMDZ $(python3 -c "import json;print(json.load(open('app/version.json'))['versionName'])")"
+          gh release create "$TAG" dist/TiempoMDZ.apk --repo "$RAYOS" --title "TiempoMDZ APK ${GITHUB_RUN_NUMBER}" --notes "TiempoMDZ $(python3 -c "import json;print(json.load(open('app/version.json'))['versionName'])")" \
+            || gh release upload "$TAG" dist/TiempoMDZ.apk --repo "$RAYOS" --clobber
           python3 - <<PY2
           import json, os
           d = json.load(open('app/version.json', encoding='utf-8'))
