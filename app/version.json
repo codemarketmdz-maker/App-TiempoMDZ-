@@ -1,7 +1,7 @@
 {
-  "versionCode": 65,
-  "versionName": "1.43.0",
-  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-69/TiempoMDZ.apk",
-  "notes": "Arreglo: los botones UV y Ranking ahora tienen su icono. El boton \"Radares\" muestra los radares del SMN de todo el pais que estan a la vista (12 radares), con animacion. Busqueda de localidades ordenada por cercania a tu ubicacion y accesos rapidos de ciudades de todo e",
+  "versionCode": 67,
+  "versionName": "1.45.0",
+  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-70/TiempoMDZ.apk",
+  "notes": "Nuevo radar: Villa Reynolds (San Luis), RMA16, calibrado con la imagen real del SMN. Ya son 13 radares en el mapa y en los avisos.",
   "minCode": 0
 }
