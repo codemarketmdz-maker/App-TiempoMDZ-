@@ -20,6 +20,7 @@ jobs:
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      RAYOS_REPO_TOKEN: ${{ secrets.RAYOS_REPO_TOKEN }}
 
     steps:
       - name: Descargar repositorio
@@ -142,14 +143,27 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
-      - name: Publicar version.json también en tiempomdz-rayos (apps ya instaladas)
-        if: ${{ env.RAYOS_REPO_TOKEN != '' }}
-        env:
-          RAYOS_REPO_TOKEN: ${{ secrets.RAYOS_REPO_TOKEN }}
+      - name: Publicar APK y aviso en tiempomdz-rayos (repositorio público, llega a todas las apps instaladas)
         run: |
-          git clone --depth 1 "https://x-access-token:${RAYOS_REPO_TOKEN}@github.com/codemarketmdz-maker/tiempomdz-rayos.git" rayos
+          if [ -z "$RAYOS_REPO_TOKEN" ]; then
+            echo "::warning::Falta el Secret RAYOS_REPO_TOKEN: las apps instaladas NO van a recibir el aviso de versión nueva."
+            exit 0
+          fi
+          RAYOS=codemarketmdz-maker/tiempomdz-rayos
+          TAG="tiempomdz-${GITHUB_RUN_NUMBER}"
+          export GH_TOKEN="$RAYOS_REPO_TOKEN"
+          # El repo de la app es privado: el APK tiene que estar en un repo público para que se pueda descargar.
+          gh release create "$TAG" dist/TiempoMDZ.apk --repo "$RAYOS" --title "TiempoMDZ APK ${GITHUB_RUN_NUMBER}" --notes "TiempoMDZ $(python3 -c "import json;print(json.load(open('app/version.json'))['versionName'])")"
+          python3 - <<PY2
+          import json, os
+          d = json.load(open('app/version.json', encoding='utf-8'))
+          d['url'] = 'https://github.com/%s/releases/download/%s/TiempoMDZ.apk' % (os.environ.get('RAYOS', 'codemarketmdz-maker/tiempomdz-rayos'), os.environ['TAG'])
+          os.makedirs('rayos_out', exist_ok=True)
+          json.dump(d, open('rayos_out/version.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+          PY2
+          git clone --depth 1 "https://x-access-token:${RAYOS_REPO_TOKEN}@github.com/${RAYOS}.git" rayos
           mkdir -p rayos/app
-          cp app/version.json rayos/app/version.json
+          cp rayos_out/version.json rayos/app/version.json
           cd rayos
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -160,6 +174,9 @@ jobs:
             git commit -m "Aviso de versión desde la compilación ${GITHUB_RUN_NUMBER}"
             git push
           fi
+        env:
+          TAG: tiempomdz-${{ github.run_number }}
+          RAYOS: codemarketmdz-maker/tiempomdz-rayos
 
       - name: Ver huella de la firma
         run: |
