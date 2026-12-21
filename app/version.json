@@ -1,7 +1,7 @@
 {
-  "versionCode": 68,
-  "versionName": "1.45.1",
-  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-71/TiempoMDZ.apk",
-  "notes": "Arreglo: los iconos de UV y Ranking no se veian (el dibujo estaba mal codificado). Ahora se ven.",
+  "versionCode": 70,
+  "versionName": "1.46.0",
+  "url": "https://github.com/codemarketmdz-maker/App-TiempoMDZ-/releases/download/tiempomdz-72/TiempoMDZ.apk",
+  "notes": "Capa IR: los topes mas frios (-70 a -80 C) quedaban transparentes. Ahora se pintan en magenta/violeta. El analisis satelital tambien cuenta esos topes como frios. La tarjeta muestra el aviso vigente del SMN por tormenta o granizo. Donde no hay radar del SMN ni de Contin",
   "minCode": 0
 }
